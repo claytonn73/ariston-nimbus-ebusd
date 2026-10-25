@@ -314,6 +314,27 @@ This will increase the target DHW temperature by 10C when the Eddi determines th
 ### Power Consumption and Energy Produced
 
 The heatpump produced an incrementing value for the heatpump power consumption associated with DHW and heating and the associated estimated energy produced for these. This can be used in Home Assistant as a Utility Meter input to provide hourly and daily statistics. It can also be used to create a heating and DHW CoP statistics based on these although on my system these seem to be somewhat optimistic.
+
+The examples below show the definition of the messages that the system performs with a template to perform the conversion to kWh.
+
+    energycount:reading,U2L,360,kWh
+    
+    # DHW power consumption and energy produced incrementing counter
+    r5,energymgr,dhw_energy_produced,Heating energy produced incrementing total,,18,2000,48d949d9,,,ignore_1;energycount
+    r5,energymgr,dhw_power_consumption,Heating power consumption incrementing total,,18,2000,54d955d9,,,ignore_1;energycount
+    
+    # Heating power consumption and energy produced incrementing counter
+    r5,energymgr,heating_energy_produced,DHW energy produced incrementing total,,18,2000,46d947d9,,,ignore_1;energycount
+    r5,energymgr,heating_power_consumption,DHW power consumption incrementing total,,18,2000,52d953d9,,,ignore_1;energycount
+
+Rather than using the reads performed by the system it is also possible to use a single consolidated read for all of the power and energy data
+
+    # Consolidated read for power and energy
+    r5,energymgr,power_and_energy,DHW and Heating Power and Energy,,18,2000,46d948d952d954d9,,,ignore_1;energycount:dhw_energy_produced;energycount:heating_energy_produced;energycount:dhw_power_consumption;energycount:heating_power_consumption
+
+The charts below are examples of the data in Home Assistant 
+
+<img width="905" height="740" alt="image" src="https://github.com/user-attachments/assets/21ed8435-c5f1-4fab-a183-9a005c5d31fe" />
     
 ## Disclaimer
 All information posted is merely for educational and informational purposes. It is not intended as a substitute for professional advice. Should you decide to act upon any information on this website, you do so at your own risk. While the information on this website has been verified to the best of our abilities, I cannot guarantee that there are no mistakes or errors. You may use this library with the understanding that doing so is AT YOUR OWN RISK. No warranty, express or implied, is made with regards to the fitness or safety of this code for any purpose. If you use this library to query or change settings of your products you understand that it is possible to cause damages.
