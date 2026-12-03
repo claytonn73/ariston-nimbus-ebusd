@@ -26,6 +26,8 @@ MQTT is installed on the Raspberry Pi 5 as a docker container using docker-compo
 
 The Home Assistant MQTT integration is installed with discovery enabled
 
+Note : On order to get a consistent wi-fi connection for the Sensys HD device I have had to connect the device to a 2.4GHz only SSID as the gateway was repeatedly connecting and disconnecting with a shared SSID.
+
 ## Query Commands and Modes
 
 There are two main query commands issued by the system. The 2000 query response has a format where the first byte is ignored and then the response to the query is provided. The 2001 query does not have an ignored byte but it provides the value and then a minimum and maximum range for the value. Sometimes this is a specific system limit and other times it is simply the maximum range of allowed by the numeric type. Examples of the 2000 and 2001 direct queries are shown below
