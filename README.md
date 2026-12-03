@@ -26,7 +26,7 @@ MQTT is installed on the Raspberry Pi 5 as a docker container using docker-compo
 
 The Home Assistant MQTT integration is installed with discovery enabled
 
-Note : On order to get a consistent wi-fi connection for the Sensys HD device I have had to connect the device to a 2.4GHz only SSID as the gateway was repeatedly connecting and disconnecting with a shared SSID.
+Note : The wi-fi connection for the Sensys HD device seems to be a little flaky as it regularly drops off the network. I tried moving to 2.4GhZ only and various other things but so far nothing has worked. I do have a mesh system so it could be that this is not helping.
 
 ## Query Commands and Modes
 
