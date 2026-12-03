@@ -269,6 +269,11 @@ When external temperatures are high enough that the heatpump is active but not r
 
 A period of heating of 10 minutes or more is followed by a 3 minute period in "timeguard" state where the heatpump is not running but water is circulating. The heatpump then may go into "standby" mode for a period of time while water continues to circulate before restarting the heating cycle. At higher temperatures the standby period becomes longer reducing the cycles per hour but worst case there are approximately 4 cycles per hour.
 
+With lower external temperatures the heatpump will run continually but will start to perform regular defrost cycles. These seem to be around 4 minutes long on my system and with an external temperature around 0C are performed approximately every 90 minutes
+
+<img width="578" height="578" alt="image" src="https://github.com/user-attachments/assets/4da93e41-22d3-4997-a8d2-c7df5a02a1d3" />
+
+
 ### Automatic Winter Mode
 
 The automatic winter mode is a useful feature to enable and disable heating based on an external temperature threshold. However it does not use the defined threshold directly to perform the enable/disable of heating. If temperature drops 1C below the defined threshold the heating will be enabled and if the temperature rises 1C above the defined threshold the heating will be disabled. In this way it avoids repetitive enabling and disabling of heating but it does mean that setting the value correctly for the house is important. It is definitely possible to use 0.5C steps for this value. On my system I have set the associated winter mode delay to 0 minutes as with the behaviour above it does not seem sensible to wait for an extended period once the higher or lower threshold is reached. The settings used are as follows
